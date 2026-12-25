@@ -37,7 +37,7 @@ If you turn on Groq replies, the transcript text (never the audio) is sent to Gr
 ## How it works: from audio file to transcript
 
 ```mermaid
-flowchart LR
+flowchart TD
     A[Audio file<br/>wav / mp3 / m4a / ogg / flac / webm / mp4] --> B{16 kHz mono<br/>16-bit WAV?}
     B -- Yes --> D[whisper.cpp base.en<br/>local CPU]
     B -- No --> C[ffmpeg auto-convert<br/>temp WAV, auto-deleted]
@@ -84,16 +84,6 @@ Copy `backend/.env.example` to `backend/.env` to override defaults (optional):
 | `openai/gpt-oss-120b` | Production  | Default, larger model             |
 | `openai/gpt-oss-20b`  | Production  | Faster and cheaper                |
 | `qwen/qwen3.8-27b`    | Preview     | May be changed or removed by Groq |
-
-Checked December 2026. See [Groq's model list](https://console.groq.com/docs/models) for current availability.
-
-**Groq replies (optional).** They use LangChain's `ChatGroq`, which `uv sync` installs. Add a `GROQ_API_KEY` to turn them on. Set `GROQ_MODEL` in `backend/.env` to one of these:
-
-| Model | Groq status | Notes |
-|---|---|---|
-| `openai/gpt-oss-120b` | Production | Default, larger model |
-| `openai/gpt-oss-20b` | Production | Faster and cheaper |
-| `qwen/qwen3.8-27b` | Preview | May be changed or removed by Groq |
 
 Checked December 2026. See [Groq's model list](https://console.groq.com/docs/models) for current availability.
 
