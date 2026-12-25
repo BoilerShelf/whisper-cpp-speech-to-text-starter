@@ -1,0 +1,25 @@
+[project]
+name = "whisper-cpp-speech-to-text-starter"
+version = "0.1.0"
+description = "Local Speech-to-Text in Python using whisper.cpp on CPU."
+requires-python = ">=3.12"
+dependencies = [
+    "pywhispercpp>=1.5.0",
+    "pydantic-settings>=2.0.0",
+    "langchain-groq>=1.2.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.4.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+exclude = [".venv"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

@@ -1,0 +1,26 @@
+# Virtual environments
+backend/.venv/
+venv/
+
+# Caches
+backend/__pycache__/
+backend/.pytest_cache/
+backend/.ruff_cache/
+__pycache__/
+*.pyc
+
+# Local configuration and credentials
+.env*
+!.env.example
+
+# Downloaded model weights (must not be committed)
+backend/models/
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+
+dist/
+build/
+*.egg-info/
