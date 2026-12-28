@@ -4,7 +4,7 @@
 
 Local speech-to-text in Python with whisper.cpp: transcribe audio files on your own CPU with the `base.en` model. It is a small command-line tool and importable module for developers who want offline transcription with no API key, GPU or cloud service.
 
-![Terminal showing the bundled sample clip transcribed locally by whisper.cpp](docs/screenshot.png)
+![Terminal showing a short WAV clip transcribed locally by whisper.cpp](docs/screenshot.png)
 
 ## Features
 
@@ -12,7 +12,7 @@ Local speech-to-text in Python with whisper.cpp: transcribe audio files on your 
 - No API key needed. The audio never leaves your machine.
 - A 16 kHz mono WAV runs with no extra tools. Other formats convert automatically when `ffmpeg` is installed.
 - Text or JSON output, stable error codes and exit codes, so a script can read the result.
-- Typed settings, swappable engine interfaces and an offline test suite of 46 tests.
+- Typed settings, swappable engine interfaces and an offline test suite of 47 tests.
 - An optional single-turn reply from Groq through LangChain. Without a key the reply is a mock (`"You said: ..."`).
 
 **Stack:** Python 3.12, whisper.cpp (`pywhispercpp`), pydantic-settings, LangChain Groq (optional), uv, pytest.
@@ -26,11 +26,13 @@ git clone https://github.com/BoilerShelf/whisper-cpp-speech-to-text-starter.git
 cd whisper-cpp-speech-to-text-starter/backend
 uv sync
 uv run python scripts/download_model.py     # the base.en model, about 141 MB, saved to backend/models/
-uv run python main.py samples/sample.wav    # transcribe the bundled clip
-uv run python main.py samples/sample.wav --json
+uv run python main.py recording.wav         # the path to your own audio file
+uv run python main.py recording.wav --json
 ```
 
-You should see the transcript `"Hello, how can I help you today?"` and a mock reply, as in the screenshot above.
+The kit does not include an audio file. Record a short English sentence (up to 30 seconds) on your phone or computer, copy the file into `backend/`, and use its name in place of `recording.wav`. Phone recordings such as `.m4a` need `ffmpeg`.
+
+You should see the transcript of your recording and a mock reply, in the same layout as the screenshot above.
 
 If you turn on Groq replies, the transcript text (never the audio) is sent to Groq, and Groq's own pricing and limits apply.
 
@@ -108,7 +110,7 @@ uv run python main.py <audio_path> [--json] [--engine whisper|mock] [--llm auto|
   "llm_response": "You said: Hello, how can I help you today?",
   "llm_provider": "mock",
   "stt_model": "whisper.cpp base.en",
-  "audio_file": "sample.wav",
+  "audio_file": "recording.wav",
   "audio_duration_seconds": 2.33,
   "processing_time_ms": 1194,
   "audio_converted": false
@@ -161,7 +163,7 @@ from src.stt import create_stt_engine
 
 engine = create_stt_engine(load_settings())
 
-with prepare_audio(Path("samples/sample.wav")) as audio:
+with prepare_audio(Path("recording.wav")) as audio:
     result = engine.transcribe(audio)
     print(result.transcript, result.processing_time_ms)
 ```
@@ -186,8 +188,7 @@ whisper-cpp-speech-to-text-starter/
     │   ├── stt.py               # STTEngine protocol, WhisperSTTEngine, MockSTTEngine
     │   └── llm.py               # LLMEngine protocol, MockLLMEngine, GroqLLMEngine
     ├── scripts/download_model.py  # Model downloader (reports size and time)
-    ├── samples/sample.wav       # Bundled 2.3 s test clip (16 kHz mono)
-    └── tests/                   # Offline pytest suite (46 tests)
+    └── tests/                   # Offline pytest suite (47 tests)
 ```
 
 ## Benchmarks
@@ -198,7 +199,7 @@ Measured on **AMD Ryzen 5 PRO 5650U** (Linux x86_64, November 2026):
 | ------------------------------------ | -------------------------- |
 | Model weights (`ggml-base.en.bin`) | 141.1 MB                   |
 | First-time model download            | ~177 s (network dependent) |
-| Sample clip duration                 | 2.33 s                     |
+| Test clip duration                   | 2.33 s                     |
 | CPU transcription latency            | ~950 to 1,300 ms           |
 | Cloud speech API cost                | $0.00                      |
 
@@ -206,7 +207,7 @@ Measured on **AMD Ryzen 5 PRO 5650U** (Linux x86_64, November 2026):
 
 ```bash
 cd backend
-uv run pytest                  # 46 tests
+uv run pytest                  # 47 tests
 uv run ruff check .            # lint
 uv run ruff format --check .   # format
 ```

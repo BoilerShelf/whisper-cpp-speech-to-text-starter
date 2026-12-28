@@ -89,6 +89,8 @@ class WhisperSTTEngine:
                     self.model_id,
                     models_dir=str(self.models_dir),
                     n_threads=self.n_threads,
+                    # CPU only. On some Macs the GPU returns wrong text.
+                    context_params={"use_gpu": False},
                     redirect_whispercpp_logs_to=False if self.verbose else None,
                     print_progress=self.verbose,
                     print_realtime=False,

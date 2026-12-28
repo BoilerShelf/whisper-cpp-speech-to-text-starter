@@ -106,3 +106,13 @@ def test_whisper_engine_cut_off_model_raises_error(valid_wav: Path, tmp_path: Pa
     with prepare_audio(valid_wav) as audio_info, pytest.raises(ModelNotReadyError) as exc_info:
         engine.transcribe(audio_info)
     assert "incomplete" in exc_info.value.message
+
+
+def test_whisper_engine_runs_on_cpu_only(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    # On some Macs whisper.cpp picks the GPU by default and returns wrong text.
+    model_class = MagicMock()
+    monkeypatch.setattr("pywhispercpp.model.Model", model_class)
+    monkeypatch.setattr("src.stt.is_model_file_valid", lambda path, model_id: True)
+    (tmp_path / "ggml-base.en.bin").touch()
+    WhisperSTTEngine(models_dir=tmp_path)._get_model()
+    assert model_class.call_args.kwargs["context_params"] == {"use_gpu": False}
