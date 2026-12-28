@@ -12,7 +12,7 @@ Local speech-to-text in Python with whisper.cpp: transcribe audio files on your 
 - No API key needed. The audio never leaves your machine.
 - A 16 kHz mono WAV runs with no extra tools. Other formats convert automatically when `ffmpeg` is installed.
 - Text or JSON output, stable error codes and exit codes, so a script can read the result.
-- Typed settings, swappable engine interfaces and an offline test suite of 46 tests.
+- Typed settings, swappable engine interfaces and an offline test suite of 47 tests.
 - An optional single-turn reply from Groq through LangChain. Without a key the reply is a mock (`"You said: ..."`).
 
 **Stack:** Python 3.12, whisper.cpp (`pywhispercpp`), pydantic-settings, LangChain Groq (optional), uv, pytest.
@@ -187,7 +187,7 @@ whisper-cpp-speech-to-text-starter/
     │   └── llm.py               # LLMEngine protocol, MockLLMEngine, GroqLLMEngine
     ├── scripts/download_model.py  # Model downloader (reports size and time)
     ├── samples/sample.wav       # Bundled 2.3 s test clip (16 kHz mono)
-    └── tests/                   # Offline pytest suite (46 tests)
+    └── tests/                   # Offline pytest suite (47 tests)
 ```
 
 ## Benchmarks
@@ -206,7 +206,7 @@ Measured on **AMD Ryzen 5 PRO 5650U** (Linux x86_64, November 2026):
 
 ```bash
 cd backend
-uv run pytest                  # 46 tests
+uv run pytest                  # 47 tests
 uv run ruff check .            # lint
 uv run ruff format --check .   # format
 ```

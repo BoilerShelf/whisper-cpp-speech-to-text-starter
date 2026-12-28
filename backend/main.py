@@ -24,7 +24,7 @@ from src.stt import create_stt_engine
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="python-whisper-starter",
+        prog="main.py",
         description="Local Speech-to-Text in Python using whisper.cpp on CPU. No API key required.",
     )
     parser.add_argument(
