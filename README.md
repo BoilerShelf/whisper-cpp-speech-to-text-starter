@@ -4,6 +4,8 @@
 
 Local speech-to-text in Python with whisper.cpp: transcribe audio files on your own CPU with the `base.en` model. It is a small command-line tool and importable module for developers who want offline transcription with no API key, GPU or cloud service.
 
+Need the full application? See [BoilerShelf Voice Chatbot](https://www.boilershelf.com/store/ai-chatbots/boilershelf-voice-chatbot?utm_source=github&utm_medium=readme&utm_campaign=whisper-cpp-speech-to-text-starter).
+
 ![Terminal showing a short WAV clip transcribed locally by whisper.cpp](docs/screenshot.png)
 
 ## Features
@@ -217,6 +219,18 @@ The suite runs offline in a few seconds with the mock engine and needs no model 
 ## What is not included
 
 This starter covers voice input only. It has no spoken replies, web API, browser interface, conversation memory, database or authentication. The default model is English only. This starter stays small on purpose.
+
+## Free kit or full kit
+
+| | This free kit | [BoilerShelf Voice Chatbot](https://www.boilershelf.com/store/ai-chatbots/boilershelf-voice-chatbot?utm_source=github&utm_medium=readme&utm_campaign=whisper-cpp-speech-to-text-starter) |
+|---|---|---|
+| Interface | Command line and Python module | FastAPI backend and Next.js web app |
+| Replies | Text; an optional single reply from Groq | Text and speech, with a LangChain agent on Groq |
+| Speech synthesis | None | Kokoro-82M on your own machine |
+| Conversations | Not saved | Saved in MongoDB or PostgreSQL |
+| Accounts | None | WithAuth editions add sign-in |
+
+The full kit column comes from its product page. Editions differ.
 
 ## FAQ
 
